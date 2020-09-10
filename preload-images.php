@@ -3,7 +3,7 @@
   Plugin Name: Preload Images
   Plugin URI:  https://wordpress.org/plugins/preload-images
   Description:  Similar to DNS prefetching, preload imagaes/ prefetching with JavaScript to get faster page loading experience.
-  Version: 1.0
+  Version: 1.1
   Author: ravipatel
   Author URI:  https://profiles.wordpress.org/ravipatel/
   Text Domain: preload-images
@@ -123,7 +123,7 @@ function preload_images_scripts() {
     $result = '';
     //Retrieve options value
     $preload_images_options = get_option('preload_images_option_name'); // Array of All Options
-    $image_urls_0 = $preload_images_options['image_urls_0'];  // Image URLs
+    $image_urls_0 = (isset($preload_images_options) && !empty($preload_images_options['image_urls_0'])) ? $preload_images_options['image_urls_0'] : '';  // Image URLs
     
     if (!empty($image_urls_0)) {
         $urls = explode("\n", $image_urls_0); // Break a string into an array: explode(separator,string,limit) 
@@ -132,9 +132,9 @@ function preload_images_scripts() {
         
         foreach ($urls as $imageurl) {
             if (count($urls) == $i):
-                $result .= '"' . $imageurl . '"' . "\n";
+                $result .= '"' . esc_url($imageurl) . '"' . "\n";
             else:
-                $result .= '"' . $imageurl . '",' . "\n";
+                $result .= '"' . esc_url($imageurl) . '",' . "\n";
             endif;
             $i++;
         }
